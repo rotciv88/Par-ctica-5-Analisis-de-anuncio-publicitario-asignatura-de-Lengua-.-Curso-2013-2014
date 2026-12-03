@@ -3,9 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presentación</title>
+    <title>Práctica 5: Análisis de Anuncio Publicitario</title>
+
+    <meta property="og:title" content="Práctica 5: Análisis de Anuncio Publicitario">
+    <meta property="og:description" content="Análisis pragmático de un anuncio publicitario.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rotciv88.github.io/Par-ctica-5-Analisis-de-anuncio-publicitario-asignatura-de-Lengua-.-Curso-2013-2014/">
+    <!-- Si subes una imagen de vista previa, descomenta y ajusta la siguiente línea -->
+    <!-- <meta property="og:image" content="https://rotciv88.github.io/Par-ctica-5-Analisis-de-anuncio-publicitario-asignatura-de-Lengua-.-Curso-2013-2014-/preview.jpg"> -->
+
     <style>
-        /* Protección anticopia: bloquea la selección de texto en la página */
         body {
             margin: 0;
             padding: 0;
@@ -36,24 +43,21 @@
     <div class="slide-container" id="presentation">
         <iframe 
             src="Práctica 5 Anuncio analisis pragmático.pdf" 
-            title="Presentación PDF">
+            title="Práctica 5 Análisis de Anuncio PDF">
         </iframe>
     </div>
 
     <script>
-        // Bloquear clic derecho
         document.addEventListener('contextmenu', function(e) {
             e.preventDefault();
         });
 
-        // Bloquear copiar y cortar
         ['copy', 'cut'].forEach(function(event) {
             document.addEventListener(event, function(e) {
                 e.preventDefault();
             });
         });
 
-        // Bloquear arrastrar texto
         document.addEventListener('dragstart', function(e) {
             e.preventDefault();
         });
