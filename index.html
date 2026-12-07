@@ -260,4 +260,51 @@
                 }
 
                 if (myToken !== renderToken) return;
-                setStatus('Listo. ' + pdf.numPages
+                setStatus('Listo. ' + pdf.numPages + ' páginas renderizadas.');
+
+            } catch (e) {
+                if (e && e.name === 'RenderingCancelledException') return;
+                console.error('Error al cargar PDF:', e);
+                if (myToken === renderToken) {
+                    setStatus('ERROR: ' + (e && e.message ? e.message : e), true);
+                    container.innerHTML = '<p>No se pudo cargar la presentación.</p>';
+                }
+            }
+        }
+
+        async function resolveDestToPage(pdf, dest) {
+            try {
+                let explicitDest = dest;
+                if (typeof dest === 'string') explicitDest = await pdf.getDestination(dest);
+                else if (Array.isArray(dest) && typeof dest[0] === 'string') explicitDest = await pdf.getDestination(dest[0]);
+                if (!Array.isArray(explicitDest) || explicitDest.length === 0) return null;
+                const ref = explicitDest[0];
+                if (ref && typeof ref === 'object') {
+                    const pageIndex = await pdf.getPageIndex(ref);
+                    return pageIndex + 1;
+                } else if (typeof ref === 'number') {
+                    return ref + 1;
+                }
+            } catch (err) {
+                console.warn('No se pudo resolver destino interno:', dest, err);
+            }
+            return null;
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function(...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), wait);
+            };
+        }
+
+        const reRender = debounce(() => renderPDFWithLinks(), 250);
+        window.addEventListener('resize', reRender);
+        window.addEventListener('orientationchange', reRender);
+
+        setTimeout(() => renderPDFWithLinks(), 150);
+    </script>
+
+</body>
+</html>
